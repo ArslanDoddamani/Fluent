@@ -1,0 +1,17 @@
+import { launch, BASE, shot } from './lib.mjs'
+const { browser, page, errors } = await launch()
+const API = process.env.E2E_API || 'http://localhost:8799'
+const state = () => fetch(API + '/api/today').then(r => r.json())
+await page.goto(BASE + '/'); await page.waitForTimeout(1500)
+await page.getByRole('button', { name: 'Take a break' }).click()
+await page.getByPlaceholder(/Reason/).fill('travel')
+await page.getByRole('button', { name: 'Start break' }).click(); await page.waitForTimeout(800)
+await shot(page, 'break-on')
+const s1 = await state()
+console.log('after start:', s1.state, s1.schedule.on_break?.reason)
+await page.getByRole('button', { name: /Resume training/ }).click(); await page.waitForTimeout(800)
+const s2 = await state()
+console.log('after resume:', s2.state, 'streak', s2.streak.current)
+await shot(page, 'break-resumed')
+console.log('ERRORS', errors.slice(0, 5)); await browser.close()
+if (s1.state !== 'on_break' || s2.state === 'on_break') process.exit(1)

@@ -1,0 +1,26 @@
+# --- secrets & personal data (never commit) ---
+.env
+.env.*
+!.env.example
+data/
+*.db
+*.db-wal
+*.db-shm
+secrets.env
+*.wav
+!backend/app/content/probe_speech.wav
+
+# --- environments / build output ---
+backend/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# --- OS / editor ---
+.DS_Store
+.claude/
+.vscode/
+.idea/

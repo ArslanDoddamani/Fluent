@@ -1,0 +1,2 @@
+# Optional: offline transcription fallback (downloads a ~150 MB model on first use)
+faster-whisper==1.2.1
